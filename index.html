@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agenda ATA e Cerca Docente</title>
-<meta name="claude:search" content="Pagina di presentazione per due app web gratuite per la scuola, Agenda ATA e Cerca Docente, installabili come PWA. Spiega cosa fanno, come installarle su Android, iPhone e computer, con pulsanti per aprirle e codici QR da inquadrare, un riquadro per offrire un caffè o una pizza all'autore e la nota di copyright. Stile allegro da quaderno a quadretti, giallo e blu.">
+<meta name="claude:search" content="Pagina di presentazione per due app web gratuite per la scuola, Agenda ATA e Cerca Docente, installabili come PWA. Spiega cosa fanno, come installarle su Android, iPhone e computer, con tre brevi video promozionali da guardare con un clic, pulsanti per aprirle e codici QR da inquadrare, un riquadro per offrire un caffè o una pizza all'autore e la nota di copyright. Stile allegro da quaderno a quadretti, giallo e blu.">
 <meta name="description" content="Agenda ATA e Cerca Docente: due app gratuite per la scuola, da installare sul telefono in un tocco.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
@@ -40,6 +40,7 @@ nav ul a{display:block;padding:10px 12px;border-radius:10px;font-weight:800;text
       App per la scuola
     </a>
     <ul>
+      <li><a href="#video">Video</a></li>
       <li><a href="#agenda-ata">Agenda ATA</a></li>
       <li><a href="#cerca-docente">Cerca Docente</a></li>
       <li><a href="#installa">Come si installa</a></li>
@@ -125,6 +126,54 @@ nav ul a{display:block;padding:10px 12px;border-radius:10px;font-weight:800;text
     </div>
   </div>
 </header>
+
+<style>
+.vids{padding:72px 0;background:var(--deep);color:#fff;border-top:3px solid var(--deep)}
+.vids .intro{font-size:19px;color:#b7c2e3;max-width:40em;margin:0 0 32px}
+.vgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;list-style:none;margin:0;padding:0}
+.vcard{display:block;width:100%;padding:0;border:3px solid #fff;border-radius:22px;overflow:hidden;background:#000;color:#fff;cursor:pointer;text-align:start;font:inherit;box-shadow:6px 6px 0 var(--yel);transition:transform .15s,box-shadow .15s}
+.vcard:hover{transform:translate(-2px,-2px);box-shadow:9px 9px 0 var(--yel)}
+.vcard:focus-visible{outline:3px solid var(--cor);outline-offset:4px}
+.vcard .pic{position:relative;display:block;aspect-ratio:16/9}
+.vcard img{width:100%;height:100%;object-fit:cover;display:block}
+.vcard .play{position:absolute;inset:0;margin:auto;width:72px;height:72px;border-radius:50%;background:var(--yel);border:3px solid var(--deep);display:grid;place-items:center;transition:transform .15s}
+.vcard:hover .play{transform:scale(1.1)}
+.vcard .dur{position:absolute;right:10px;bottom:10px;background:#16203acc;padding:2px 10px;border-radius:99px;font-size:14px;font-weight:800}
+.vcard .cap{display:block;padding:14px 18px 16px;background:var(--blue)}
+.vcard b{display:block;font:700 20px Fredoka,sans-serif}
+.vcard .cap span{font-size:15px;color:#e3e9ff}
+@media(max-width:860px){.vgrid{grid-template-columns:minmax(0,1fr)}.vgrid li{max-width:560px}}
+dialog#player{width:min(1000px,94vw);padding:0;border:3px solid #fff;border-radius:22px;background:#000;overflow:hidden}
+dialog#player::backdrop{background:#0b1020e6}
+dialog#player video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+dialog#player .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 10px 10px 18px;background:var(--deep);color:#fff;font:700 18px Fredoka,sans-serif}
+dialog#player .x{min-width:44px;min-height:44px;border:2px solid #fff;border-radius:12px;background:transparent;color:#fff;font-size:24px;cursor:pointer}
+dialog#player .x:focus-visible{outline:3px solid var(--yel)}
+</style>
+<section class="vids" id="video">
+  <div class="wrap">
+    <h2>Guarda Agenda ATA in azione</h2>
+    <p class="intro">Tre mini spot da 10 secondi: clicca su un video per guardarlo.</p>
+    <ul class="vgrid">
+      <li><button class="vcard" type="button" data-src="video/spot-segreteria.mp4" data-t="In segreteria">
+        <span class="pic"><img src="video/spot-segreteria.jpg" alt="Un'assistente amministrativa sorride mostrando Agenda ATA sul telefono" loading="lazy"><span class="play"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M9 5l15 9-15 9z" fill="#16203a"/></svg></span><span class="dur">0:10</span></span>
+        <span class="cap"><b>In segreteria</b><span>Turni e scadenze sotto controllo, con un tocco.</span></span>
+      </button></li>
+      <li><button class="vcard" type="button" data-src="video/spot-corridoio.mp4" data-t="Tra colleghi">
+        <span class="pic"><img src="video/spot-corridoio.jpg" alt="Due colleghi in corridoio usano Agenda ATA e alzano il pollice" loading="lazy"><span class="play"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M9 5l15 9-15 9z" fill="#16203a"/></svg></span><span class="dur">0:10</span></span>
+        <span class="cap"><b>Tra colleghi</b><span>La segreteria e i collaboratori, sulla stessa app.</span></span>
+      </button></li>
+      <li><button class="vcard" type="button" data-src="video/spot-collaboratore.mp4" data-t="Il collaboratore scolastico">
+        <span class="pic"><img src="video/spot-collaboratore.jpg" alt="Un collaboratore scolastico con la scopa mostra soddisfatto Agenda ATA" loading="lazy"><span class="play"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M9 5l15 9-15 9z" fill="#16203a"/></svg></span><span class="dur">0:10</span></span>
+        <span class="cap"><b>Il collaboratore scolastico</b><span>Da “che confusione” a “tutto a posto”.</span></span>
+      </button></li>
+    </ul>
+  </div>
+  <dialog id="player" aria-label="Video">
+    <div class="bar"><span id="ptitle"></span><button class="x" type="button" id="pclose" aria-label="Chiudi">×</button></div>
+    <video id="pvideo" controls playsinline preload="none"></video>
+  </dialog>
+</section>
 
 <style>
 .app{padding:72px 0;border-top:3px solid var(--deep)}
@@ -367,6 +416,20 @@ footer p{margin:0}
   for (const k of Object.keys(STEPS)) document.getElementById("t-" + k).addEventListener("click", () => show(k));
   const ua = navigator.userAgent;
   show(/iPhone|iPad|iPod/.test(ua) ? "iphone" : /Android/.test(ua) ? "android" : "pc");
+
+  // Lettore video
+  const dlg = document.getElementById("player"), vid = document.getElementById("pvideo");
+  const stop = () => { vid.pause(); vid.removeAttribute("src"); vid.load(); };
+  for (const c of document.querySelectorAll(".vcard")) c.addEventListener("click", () => {
+    document.getElementById("ptitle").textContent = c.dataset.t;
+    vid.poster = c.querySelector("img").src;
+    vid.src = c.dataset.src;
+    if (dlg.showModal) dlg.showModal(); else { window.open(c.dataset.src, "_blank"); return; }
+    vid.play().catch(() => {});
+  });
+  document.getElementById("pclose").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener("close", stop);
 
   const msg = document.getElementById("msg");
   document.getElementById("share").addEventListener("click", async () => {
