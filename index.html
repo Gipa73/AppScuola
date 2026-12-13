@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agenda ATA e Cerca Docente</title>
+<meta name="claude:search" content="Pagina di presentazione per due app web gratuite per la scuola, Agenda ATA e Cerca Docente, installabili come PWA. Spiega cosa fanno, come installarle su Android, iPhone e computer, con pulsanti per aprirle e codici QR da inquadrare, un riquadro per offrire un caffè o una pizza all'autore e la nota di copyright. Stile allegro da quaderno a quadretti, giallo e blu.">
+<meta name="description" content="Agenda ATA e Cerca Docente: due app gratuite per la scuola, da installare sul telefono in un tocco.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* Idea: quaderno a quadretti, giallo scuolabus, blu penna, corallo per gli accenti */
+:root{color-scheme:light dark;--bg:light-dark(#fffdf6,#10172e);--grid:light-dark(#e3e9f7,#1b2645);--ink:light-dark(#16203a,#eef2ff);--soft:light-dark(#4a5578,#b7c2e3);--yel:#ffd23f;--blue:light-dark(#2347c8,#6f8cff);--deep:#16203a;--cor:#ff5a5f;--card:light-dark(#ffffff,#18223f);--line:light-dark(#16203a,#3a4a7a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px;color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;margin:0 0 .4em}
+h2{font-size:clamp(30px,5vw,46px)}h3{font-size:26px}
+a{color:inherit}.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;border:3px solid var(--deep);border-radius:16px;background:var(--yel);color:var(--deep);font:700 18px Fredoka,sans-serif;text-decoration:none;box-shadow:5px 5px 0 var(--deep);transition:transform .15s,box-shadow .15s;cursor:pointer}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--deep)}.btn:focus-visible{outline:3px solid var(--cor);outline-offset:4px}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--yel);border-bottom:3px solid var(--deep);color:var(--deep)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;flex-wrap:wrap}
+.logo{font:700 22px Fredoka,sans-serif;text-decoration:none;display:flex;align-items:center;gap:8px}
+nav ul{display:flex;gap:6px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav ul a{display:block;padding:10px 12px;border-radius:10px;font-weight:800;text-decoration:none}nav ul a:hover{background:#fff6}
+@media(max-width:640px){nav ul{display:none}}
+</style>
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="5" width="24" height="22" rx="5" fill="#fff" stroke="#16203a" stroke-width="2.5"/><path d="M3 11h24" stroke="#16203a" stroke-width="2.5"/><circle cx="15" cy="19" r="3.4" fill="#ff5a5f"/></svg>
+      App per la scuola
+    </a>
+    <ul>
+      <li><a href="#agenda-ata">Agenda ATA</a></li>
+      <li><a href="#cerca-docente">Cerca Docente</a></li>
+      <li><a href="#installa">Come si installa</a></li>
+      <li><a href="#domande">Domande</a></li>
+    </ul>
+  </div>
+</nav>
+
+<style>
+.hero{padding:56px 0 64px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(40px,6.4vw,70px);margin-bottom:18px}
+.hero h1 mark{background:linear-gradient(transparent 58%,var(--yel) 58%);color:inherit;padding:0 4px}
+.hero p{font-size:20px;color:var(--soft);max-width:34em}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 30px;padding:0;list-style:none}
+.tags li{padding:6px 14px;border:2px solid var(--line);border-radius:99px;background:var(--card);font-weight:800;font-size:15px}
+.acts{display:flex;gap:18px;flex-wrap:wrap}.btn.alt{background:var(--card);color:var(--ink);border-color:var(--line)}
+.art svg{width:100%;height:auto;display:block}
+.bob{animation:bob 4s ease-in-out infinite}.bob2{animation:bob 4s ease-in-out -2s infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.art{max-width:520px;margin:0 auto}}
+</style>
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Due app gratis per chi la scuola la <mark>manda avanti</mark></h1>
+      <p>Agenda ATA ti tiene in ordine turni, ferie e scadenze. Cerca Docente legge l'orario della scuola e ti dice dove trovare un collega prima che suoni la campanella. Niente store, niente registrazione: apri, installi, usi.</p>
+      <ul class="tags">
+        <li>100% gratuite</li><li>Senza pubblicità</li><li>Funzionano anche offline</li><li>Android, iPhone e PC</li>
+      </ul>
+      <div class="acts">
+        <a class="btn" href="#agenda-ata">Scopri Agenda ATA</a>
+        <a class="btn alt" href="#cerca-docente">Scopri Cerca Docente</a>
+      </div>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 520 440">
+        <circle cx="270" cy="220" r="190" fill="#ffd23f"/>
+        <circle cx="440" cy="70" r="26" fill="#ff5a5f"/>
+        <path d="M60 360 q30-40 60 0 t60 0" fill="none" stroke="#2347c8" stroke-width="6" stroke-linecap="round"/>
+        <g class="bob">
+          <rect x="80" y="40" width="190" height="360" rx="30" fill="#16203a"/>
+          <rect x="92" y="58" width="166" height="324" rx="20" fill="#fff"/>
+          <rect x="92" y="58" width="166" height="54" rx="20" fill="#2347c8"/><rect x="92" y="90" width="166" height="22" fill="#2347c8"/>
+          <text x="110" y="93" font-family="Fredoka,sans-serif" font-size="19" font-weight="700" fill="#fff">Agenda ATA</text>
+          <g font-family="Nunito,sans-serif" font-size="11" font-weight="800" fill="#4a5578">
+            <text x="106" y="134">L</text><text x="129" y="134">M</text><text x="153" y="134">M</text><text x="177" y="134">G</text><text x="201" y="134">V</text><text x="225" y="134">S</text>
+          </g>
+          <g fill="#e3e9f7">
+            <rect x="102" y="142" width="18" height="18" rx="5"/><rect x="126" y="142" width="18" height="18" rx="5" fill="#ffd23f"/><rect x="150" y="142" width="18" height="18" rx="5"/><rect x="174" y="142" width="18" height="18" rx="5" fill="#ff5a5f"/><rect x="198" y="142" width="18" height="18" rx="5"/><rect x="222" y="142" width="18" height="18" rx="5"/>
+            <rect x="102" y="166" width="18" height="18" rx="5"/><rect x="126" y="166" width="18" height="18" rx="5"/><rect x="150" y="166" width="18" height="18" rx="5" fill="#ffd23f"/><rect x="174" y="166" width="18" height="18" rx="5"/><rect x="198" y="166" width="18" height="18" rx="5" fill="#2347c8"/><rect x="222" y="166" width="18" height="18" rx="5"/>
+          </g>
+          <rect x="102" y="204" width="146" height="44" rx="12" fill="#fff6d6" stroke="#ffd23f" stroke-width="2"/>
+          <text x="114" y="223" font-family="Nunito,sans-serif" font-size="12" font-weight="800" fill="#16203a">Turno mattina</text>
+          <text x="114" y="239" font-family="Nunito,sans-serif" font-size="11" fill="#4a5578">7:30 – 14:42</text>
+          <rect x="102" y="258" width="146" height="44" rx="12" fill="#ffe9ea" stroke="#ff5a5f" stroke-width="2"/>
+          <text x="114" y="277" font-family="Nunito,sans-serif" font-size="12" font-weight="800" fill="#16203a">Ferie richieste</text>
+          <text x="114" y="293" font-family="Nunito,sans-serif" font-size="11" fill="#4a5578">3 giorni</text>
+          <rect x="102" y="312" width="146" height="44" rx="12" fill="#e8edff" stroke="#2347c8" stroke-width="2"/>
+          <text x="114" y="331" font-family="Nunito,sans-serif" font-size="12" font-weight="800" fill="#16203a">Ore a recupero</text>
+          <text x="114" y="347" font-family="Nunito,sans-serif" font-size="11" fill="#4a5578">+2 h 15 min</text>
+        </g>
+        <g class="bob2">
+          <rect x="290" y="90" width="180" height="330" rx="30" fill="#16203a"/>
+          <rect x="302" y="108" width="156" height="294" rx="20" fill="#fff"/>
+          <rect x="302" y="108" width="156" height="54" rx="20" fill="#ff5a5f"/><rect x="302" y="140" width="156" height="22" fill="#ff5a5f"/>
+          <text x="318" y="143" font-family="Fredoka,sans-serif" font-size="18" font-weight="700" fill="#fff">Cerca Docente</text>
+          <rect x="314" y="176" width="132" height="34" rx="17" fill="#f1f4fb" stroke="#16203a" stroke-width="2"/>
+          <circle cx="333" cy="193" r="7" fill="none" stroke="#16203a" stroke-width="2.5"/><path d="M338 198l6 6" stroke="#16203a" stroke-width="2.5" stroke-linecap="round"/>
+          <text x="352" y="198" font-family="Nunito,sans-serif" font-size="13" font-weight="700" fill="#4a5578">Rossi…</text>
+          <rect x="314" y="224" width="132" height="96" rx="14" fill="#fff6d6" stroke="#16203a" stroke-width="2"/>
+          <circle cx="340" cy="252" r="14" fill="#2347c8"/><text x="333" y="257" font-family="Fredoka,sans-serif" font-size="14" font-weight="700" fill="#fff">R</text>
+          <text x="362" y="249" font-family="Nunito,sans-serif" font-size="12" font-weight="800" fill="#16203a">Prof. Rossi</text>
+          <text x="362" y="264" font-family="Nunito,sans-serif" font-size="11" fill="#4a5578">Matematica</text>
+          <text x="326" y="292" font-family="Nunito,sans-serif" font-size="11" fill="#4a5578">Adesso è in</text>
+          <text x="326" y="310" font-family="Fredoka,sans-serif" font-size="17" font-weight="700" fill="#ff5a5f">3ªB · Aula 12</text>
+          <rect x="314" y="332" width="132" height="54" rx="14" fill="#f1f4fb"/>
+          <text x="326" y="353" font-family="Nunito,sans-serif" font-size="11" fill="#4a5578">Prossima ora</text>
+          <text x="326" y="372" font-family="Nunito,sans-serif" font-size="13" font-weight="800" fill="#16203a">4ªA · Lab. 2</text>
+        </g>
+        <path d="M300 40 l8 16 16 8-16 8-8 16-8-16-16-8 16-8z" fill="#fff" stroke="#16203a" stroke-width="2.5" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<style>
+.app{padding:72px 0;border-top:3px solid var(--deep)}
+.app.a1{background:var(--blue);color:#fff}.app.a2{background:var(--cor);color:#fff}
+.app .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:44px;align-items:start}
+.app .kick{display:inline-block;background:#fff;color:var(--deep);border:3px solid var(--deep);border-radius:12px;padding:2px 12px;font:700 16px Fredoka,sans-serif;transform:rotate(-2deg);margin-bottom:14px}
+.app .lead{font-size:20px;max-width:32em}
+.feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:28px 0 0;padding:0;list-style:none}
+.feats li{background:#ffffff1f;border:2px solid #ffffff59;border-radius:18px;padding:16px 18px}
+.feats b{display:block;font:700 19px Fredoka,sans-serif;margin-bottom:2px}
+.get{background:var(--card);color:var(--ink);border:3px solid var(--deep);border-radius:24px;padding:26px;box-shadow:8px 8px 0 var(--deep);text-align:center}
+.get h3{margin-bottom:6px}.get p{margin:0 0 18px;color:var(--soft);font-size:15px}
+.qr{width:184px;height:184px;margin:0 auto 18px;padding:12px;background:#fff;border:2px dashed var(--line);border-radius:16px;display:grid;place-items:center}
+.qr img,.qr canvas{width:100%!important;height:auto!important}
+.get .btn{width:100%;justify-content:center}
+.url{display:block;margin-top:14px;font-size:14px;color:var(--soft);overflow-wrap:anywhere}
+@media(max-width:860px){.app .wrap{grid-template-columns:minmax(0,1fr)}.get{max-width:420px}}
+@media(max-width:520px){.feats{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="app a1" id="agenda-ata">
+  <div class="wrap">
+    <div>
+      <span class="kick">App n. 1</span>
+      <h2>Agenda ATA</h2>
+      <p class="lead">Per collaboratori scolastici, assistenti amministrativi e tecnici: tutto quello che di solito finisce su un foglietto, in tasca e sempre aggiornato.</p>
+      <ul class="feats">
+        <li><b>Turni a colpo d'occhio</b>Mattina, pomeriggio, rientri: il calendario ti dice subito come sei messo.</li>
+        <li><b>Ferie e permessi</b>Segni cosa hai chiesto e cosa ti resta, senza fare i conti a mano.</li>
+        <li><b>Straordinari e recuperi</b>Le ore in più si sommano da sole, quelle recuperate si scalano.</li>
+        <li><b>Promemoria</b>Scadenze, consegne e cose da non dimenticare, nel giorno giusto.</li>
+      </ul>
+    </div>
+    <div class="get">
+      <h3>Prendila ora</h3>
+      <p>Inquadra il codice col telefono oppure tocca il pulsante.</p>
+      <div class="qr" id="qr-agenda"></div>
+      <a class="btn" id="go-agenda" href="#">Apri e installa Agenda ATA</a>
+      <span class="url" id="url-agenda"></span>
+    </div>
+  </div>
+</section>
+
+<section class="app a2" id="cerca-docente">
+  <div class="wrap">
+    <div>
+      <span class="kick">App n. 2</span>
+      <h2>Cerca Docente</h2>
+      <p class="lead">“Dov'è la prof di Inglese?” Basta girare per i corridoi: carichi il PDF dell'orario della scuola, scegli il docente e scopri subito in quale classe si trova.</p>
+      <ul class="feats">
+        <li><b>Legge il PDF dell'orario</b>Trascini il tabellone settimanale, anche di più pagine: giorni, ore e docenti vengono riconosciuti da soli.</li>
+        <li><b>Cerca per docente o classe</b>Scegli un cognome o una classe, il giorno e l'ora: vedi chi è dove.</li>
+        <li><b>Settimana e giornata</b>Il quadro completo della settimana o una scansione rapida di oggi.</li>
+        <li><b>Correggi ed esporta</b>Sistemi nomi e dati a mano, imposti gli orari delle lezioni, salvi tutto in JSON.</li>
+        <li><b>Nessun dato inviato</b>Il PDF viene elaborato solo nel tuo browser: l'orario non esce dal tuo dispositivo.</li>
+        <li><b>Utile a tutti</b>Segreteria, collaboratori, colleghi e supplenti appena arrivati.</li>
+      </ul>
+    </div>
+    <div class="get">
+      <h3>Prendila ora</h3>
+      <p>Inquadra il codice col telefono oppure tocca il pulsante.</p>
+      <div class="qr" id="qr-cerca"></div>
+      <a class="btn" id="go-cerca" href="#">Apri e installa Cerca Docente</a>
+      <span class="url" id="url-cerca"></span>
+    </div>
+  </div>
+</section>
+
+<style>
+.how{padding:80px 0;border-top:3px solid var(--deep)}
+.how .intro{font-size:19px;color:var(--soft);max-width:40em;margin:0 0 34px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.tabs button{min-height:46px;padding:8px 20px;border:3px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:700 17px Fredoka,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--yel);color:var(--deep);border-color:var(--deep)}
+.tabs button:focus-visible{outline:3px solid var(--cor);outline-offset:3px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{position:relative;background:var(--card);border:3px solid var(--line);border-radius:20px;padding:46px 20px 20px;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;top:-20px;left:18px;width:46px;height:46px;border-radius:50%;background:var(--yel);color:var(--deep);border:3px solid var(--deep);display:grid;place-items:center;font:700 22px Fredoka,sans-serif}
+.steps b{display:block;font:700 20px Fredoka,sans-serif;margin-bottom:4px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr);gap:30px}}
+.note{margin-top:26px;font-size:15px;color:var(--soft)}
+</style>
+<section class="how" id="installa">
+  <div class="wrap">
+    <h2>Si installano in 3 tocchi</h2>
+    <p class="intro">Sono app web (PWA): non passano dagli store, si aggiungono direttamente dal browser e poi compaiono tra le altre app, con la loro icona. Pesano pochissimo e si aggiornano da sole.</p>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="t-android" aria-selected="true">Android</button>
+      <button role="tab" id="t-iphone" aria-selected="false">iPhone e iPad</button>
+      <button role="tab" id="t-pc" aria-selected="false">Computer</button>
+    </div>
+    <ol class="steps" id="steps"></ol>
+    <p class="note">Se il browser non mostra l'opzione, puoi comunque usare l'app aprendo il link: funziona uguale.</p>
+  </div>
+</section>
+
+<style>
+.faq{padding:80px 0;background:var(--yel);color:var(--deep);border-top:3px solid var(--deep)}
+.faq .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px}
+details{background:#fff;border:3px solid var(--deep);border-radius:18px;margin-bottom:14px;box-shadow:4px 4px 0 var(--deep)}
+summary{cursor:pointer;padding:16px 20px;font:700 19px Fredoka,sans-serif;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:26px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin:0;padding:0 20px 18px}
+summary:focus-visible{outline:3px solid var(--cor);outline-offset:3px;border-radius:14px}
+@media(max-width:760px){.faq .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="faq" id="domande">
+  <div class="wrap">
+    <div>
+      <h2>Domande che ci si fa in sala insegnanti</h2>
+    </div>
+    <div>
+      <details open><summary>Sono davvero gratis?</summary><p>Sì, tutte e due, per sempre. Niente abbonamenti, niente acquisti nell'app, niente pubblicità.</p></details>
+      <details><summary>Devo registrarmi?</summary><p>No. Apri il link, installi e inizi a usarle.</p></details>
+      <details><summary>Dove finiscono i miei dati?</summary><p>Quello che inserisci resta salvato sul tuo dispositivo. Se cancelli i dati del browser o disinstalli l'app, si cancellano anche quelli.</p></details>
+      <details><summary>Funzionano senza internet?</summary><p>Sì: dopo la prima apertura si possono usare anche offline, comode nei corridoi dove il Wi‑Fi non arriva.</p></details>
+      <details><summary>Come le aggiorno?</summary><p>Non devi fare niente: la versione nuova arriva da sola la prossima volta che apri l'app con la connessione attiva.</p></details>
+      <details><summary>Posso passarle ai colleghi?</summary><p>Certo, anzi: manda il link di questa pagina o fagli inquadrare il codice QR.</p></details>
+    </div>
+  </div>
+</section>
+
+<style>
+.tip{padding:72px 0;background:var(--bg);border-top:3px solid var(--deep)}
+.tip .box{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:32px;align-items:center;background:var(--card);border:3px solid var(--deep);border-radius:28px;padding:32px;box-shadow:10px 10px 0 var(--deep)}
+.tip h2{font-size:clamp(28px,4.4vw,42px)}
+.tip p{margin:0;color:var(--soft);font-size:18px;max-width:34em}
+.tip .ill{width:150px;height:auto}
+.tip .acts{display:flex;flex-direction:column;gap:16px}
+.tip .btn{justify-content:center;white-space:nowrap}
+.tip .pz{background:var(--cor);color:#fff}
+.tip .other{text-align:center;font-size:15px;color:var(--soft)}.tip .other a{display:inline-block;padding:10px 4px;font-weight:800;color:var(--ink)}
+.tip small{display:block;margin-top:10px;font-size:14px;color:var(--soft)}
+@media(max-width:900px){.tip .box{grid-template-columns:minmax(0,1fr);text-align:center}.tip .ill{margin:0 auto}.tip p{margin:0 auto}.tip .acts{flex-direction:row;flex-wrap:wrap;justify-content:center}}
+</style>
+<section class="tip" id="offri">
+  <div class="wrap">
+    <div class="box">
+      <svg class="ill" viewBox="0 0 160 140" aria-hidden="true">
+        <path d="M40 18c-6 8 6 12 0 20M60 14c-6 8 6 12 0 20M80 18c-6 8 6 12 0 20" fill="none" stroke="#4a5578" stroke-width="4" stroke-linecap="round"/>
+        <path d="M18 50h92l-8 62a14 14 0 0 1-14 12H40a14 14 0 0 1-14-12z" fill="#fff" stroke="#16203a" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M108 64h10a14 14 0 0 1 0 28h-13" fill="none" stroke="#16203a" stroke-width="4"/>
+        <path d="M22 62h84" stroke="#7a4a2a" stroke-width="8"/>
+        <g transform="translate(96 70) rotate(18)">
+          <path d="M0 0l58 0-29 62z" fill="#ffd23f" stroke="#16203a" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M-2 -2h62" stroke="#e0a03a" stroke-width="9" stroke-linecap="round"/>
+          <circle cx="18" cy="14" r="6" fill="#ff5a5f"/><circle cx="38" cy="16" r="6" fill="#ff5a5f"/><circle cx="28" cy="32" r="5" fill="#ff5a5f"/>
+        </g>
+      </svg>
+      <div>
+        <h2>Ti hanno salvato la giornata?</h2>
+        <p>Le app restano gratis per tutti, sempre. Se ti sono utili e ti va di dire grazie, puoi offrirmi un caffè (2 €) o, se ti hanno risparmiato parecchie ore, una pizza (8 €), con PayPal o Revolut. Aiuta a tenerle vive e aggiornate.</p>
+        <small>Facoltativo, ovviamente: le app funzionano uguale.</small>
+      </div>
+      <div class="acts">
+        <a class="btn" id="dona-caffe" href="#">Offrimi un caffè</a>
+        <a class="btn pz" id="dona-pizza" href="#">Offrimi una pizza</a>
+        <span class="other">Importo libero: <a id="dona-libero" href="#">PayPal</a> · <a id="dona-revolut" href="#">Revolut</a></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{background:var(--deep);color:#eef2ff;padding:36px 0}
+.copy{flex-basis:100%;margin-top:18px;padding-top:18px;border-top:1px solid #ffffff2e;font-size:15px;color:#b7c2e3}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer p{margin:0}
+#share{background:var(--yel)}
+#msg{font-size:14px;color:#b7c2e3;min-height:1.4em}
+</style>
+<footer>
+  <div class="wrap">
+    <p>Fatte con cura per il personale della scuola. Gratuite, da condividere.</p>
+    <div>
+      <button class="btn" id="share" type="button">Copia il link di questa pagina</button>
+      <p id="msg" aria-live="polite"></p>
+    </div>
+    <p class="copy">© <span id="anno">2026</span> Papa Gianpaolo. Tutti i diritti riservati. Agenda ATA e Cerca Docente sono gratuite: è vietato rivenderle o ridistribuirle a pagamento.</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+  // ===== MODIFICA QUI: incolla gli indirizzi delle tue due app =====
+  const APPS = {
+    agenda: "https://gipa73.github.io/agenda-ata-web/web/",
+    cerca:  "https://gipa73.github.io/Cerca-Docente/"
+  };
+  // Link per le offerte (es. PayPal.me, Buy Me a Coffee, Ko-fi, Satispay)
+  const DONA = {
+    caffe: "https://paypal.me/gipa73/2EUR",
+    pizza: "https://paypal.me/gipa73/8EUR",
+    libero: "https://paypal.me/gipa73",
+    revolut: "https://revolut.me/gianpaolo_p73"
+  };
+  // ================================================================
+
+  for (const k of Object.keys(DONA)) {
+    const a = document.getElementById("dona-" + k);
+    a.href = DONA[k]; a.target = "_blank"; a.rel = "noopener";
+  }
+  const y = new Date().getFullYear();
+  if (y > 2026) document.getElementById("anno").textContent = "2026–" + y;
+
+  for (const k of Object.keys(APPS)) {
+    const url = APPS[k];
+    const a = document.getElementById("go-" + k);
+    a.href = url; a.target = "_blank"; a.rel = "noopener";
+    document.getElementById("url-" + k).textContent = url.replace(/^https?:\/\//, "");
+    const box = document.getElementById("qr-" + k);
+    try { new QRCode(box, { text: url, width: 320, height: 320, colorDark: "#16203a", colorLight: "#ffffff" }); }
+    catch (e) { box.textContent = "Codice QR non disponibile"; }
+  }
+
+  const STEPS = {
+    android: [
+      ["Apri il link", "Tocca il pulsante dell'app qui sopra: si apre in Chrome."],
+      ["Menu ⋮", "Tocca i tre puntini in alto a destra, poi “Installa app” o “Aggiungi a schermata Home”."],
+      ["Fatto!", "Conferma: l'icona compare tra le tue app, come tutte le altre."]
+    ],
+    iphone: [
+      ["Apri in Safari", "Tocca il pulsante dell'app: deve aprirsi in Safari."],
+      ["Condividi", "Tocca l'icona con il quadrato e la freccia in su, poi “Aggiungi alla schermata Home”."],
+      ["Fatto!", "Tocca “Aggiungi”: l'app è sulla schermata Home, pronta all'uso."]
+    ],
+    pc: [
+      ["Apri il link", "Usa Chrome o Edge e apri l'app con il pulsante qui sopra."],
+      ["Icona installa", "Nella barra degli indirizzi clicca l'icona con lo schermo e la freccia."],
+      ["Fatto!", "Clicca “Installa”: l'app si apre nella sua finestra, come un programma."]
+    ]
+  };
+  const list = document.getElementById("steps");
+  const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const show = k => {
+    list.innerHTML = STEPS[k].map(([t, d]) => `<li><b>${esc(t)}</b>${esc(d)}</li>`).join("");
+    for (const b of document.querySelectorAll(".tabs button")) b.setAttribute("aria-selected", b.id === "t-" + k);
+  };
+  for (const k of Object.keys(STEPS)) document.getElementById("t-" + k).addEventListener("click", () => show(k));
+  const ua = navigator.userAgent;
+  show(/iPhone|iPad|iPod/.test(ua) ? "iphone" : /Android/.test(ua) ? "android" : "pc");
+
+  const msg = document.getElementById("msg");
+  document.getElementById("share").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(location.href.split("#")[0]); msg.textContent = "Link copiato: incollalo nella chat dei colleghi!"; }
+    catch (e) { msg.textContent = location.href.split("#")[0]; }
+  });
+}
+</script>
+</body>
+</html>
