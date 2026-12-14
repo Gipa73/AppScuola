@@ -1,0 +1,7 @@
+Laboratorio
+Informatica 1
+Informatica 2
+Chimica
+Fisica
+Elettronica
+Linguistico

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prenotazione laboratori</title>
+<meta name="claude:search" content="App web installabile per prenotare i laboratori di una scuola per giorno e ora di lezione. Si vede una griglia laboratori per fasce orarie, si tocca una cella libera per prenotare e si possono importare elenchi e prenotazioni da Excel, CSV, testo o PDF, anche piani presenze del personale. Stile sobrio bianco e nero con un accento giallo, simile a un registro o planner di aule.">
+<meta name="theme-color" content="#111111">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#ededea);--mut:light-dark(#5c5c58,#a7a7a1);--con:light-dark(#d8d8d4,#33332f);--con2:light-dark(#efefec,#242422);--acc:#ffe600;--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:500;line-height:1.1;margin:0}h2{font-size:clamp(26px,4vw,36px)}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;padding:0 16px;border:1px solid var(--ink);background:transparent;border-radius:0;cursor:pointer}
+button.pri{background:var(--ink);color:var(--bg)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select,textarea{min-height:44px;padding:8px 10px;border:1px solid var(--mut);background:var(--bg);border-radius:0;width:100%}
+label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
+main{max-width:1240px;margin:0 auto;padding:20px 16px 96px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}.mut{color:var(--mut);font-size:14px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--con);vertical-align:top}th{font-weight:500;font-size:14px;color:var(--mut)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+
+<style>
+header{background:var(--ink);color:var(--bg)}
+header .in{max-width:1240px;margin:0 auto;padding:14px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header h1{font-size:20px;flex:1}header .mark{width:22px;height:22px;background:var(--acc);display:inline-block;vertical-align:-4px;margin-right:10px}
+nav{display:flex;overflow-x:auto;border-bottom:1px solid var(--con);background:var(--con2)}
+nav a{flex:none;padding:12px 18px;color:var(--ink);text-decoration:none;min-height:44px;border-bottom:3px solid transparent}
+nav a[aria-current]{border-color:var(--ink);font-weight:700}
+#inst{border-color:var(--bg);color:var(--bg);display:none}
+</style>
+<header><div class="in"><h1><span class="mark"></span>Prenotazione laboratori</h1><button id="inst">Installa app</button></div></header>
+<nav class="scroll" id="nav"><a href="#prenota">Prenota</a><a href="#elenco">Prenotazioni</a><a href="#importa">Importa file</a><a href="#dati">Laboratori e dati</a></nav>
+
+<style>
+.view{display:none}.view.on{display:block}
+.dayhead{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:4px 0 16px}
+.dayhead h2{flex:1 1 260px}
+.note{padding:12px 14px;margin:0 0 14px;background:var(--con2);border-left:6px solid var(--con)}
+.note.closed{border-color:var(--bad)}.note.staff{border-color:var(--acc)}
+.grid th:first-child,.grid td:first-child{width:7.5em;color:var(--mut);font-size:14px}
+.grid td{padding:4px}.grid th{white-space:nowrap}
+.cell{width:100%;min-height:64px;text-align:left;padding:8px 10px;border:1px dashed var(--con);color:var(--mut);display:block}
+.cell:hover{border-color:var(--ink);color:var(--ink)}
+.cell.bk{border:0;background:var(--ink);color:var(--bg)}.cell.bk b{display:block;font-weight:700}
+.cell.bk.mine{background:var(--acc);color:#111}
+.cell:disabled{opacity:.45;cursor:not-allowed}
+.sample{font-size:13px;color:var(--mut);margin-top:8px}
+</style>
+<main>
+<section class="view" id="v-prenota">
+  <div class="dayhead">
+    <h2 id="dtitle">Oggi</h2>
+    <button id="dprev" aria-label="Giorno precedente">‹</button>
+    <label style="width:11em">Giorno<input type="date" id="dpick"></label>
+    <button id="dnext" aria-label="Giorno successivo">›</button>
+    <button id="dtoday">Oggi</button>
+  </div>
+  <div id="dnotes"></div>
+  <div class="scroll"><table class="grid" id="grid"></table></div>
+  <p class="sample" id="samplenote">Laboratori di esempio: rinominali o importa il tuo elenco da "Laboratori e dati".</p>
+</section>
+
+<section class="view" id="v-elenco">
+  <div class="dayhead"><h2>Prenotazioni</h2></div>
+  <div class="row" style="margin-bottom:14px">
+    <label style="flex:2 1 220px">Cerca docente, classe o nota<input id="q" type="search"></label>
+    <label style="flex:1 1 160px">Laboratorio<select id="flab"></select></label>
+    <label style="flex:1 1 150px">Dal giorno<input id="ffrom" type="date"></label>
+  </div>
+  <div class="row" style="margin-bottom:14px"><button id="xlsx" class="pri">Esporta Excel</button><button id="csvcopy">Copia come CSV</button><span class="mut" id="cnt"></span></div>
+  <div class="scroll"><table class="stack" id="list"></table></div>
+</section>
+
+<style>
+.drop{border:2px dashed var(--mut);padding:28px 16px;text-align:center;display:grid;gap:10px;justify-items:center;background:var(--con2)}
+.drop.over{border-color:var(--ink);background:var(--acc);color:#111}
+.drop input{max-width:360px}
+#prev td[contenteditable]{outline:0;min-width:4em}#prev td[contenteditable]:focus{background:var(--acc);color:#111}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:18px 0}
+.steps div{border-top:3px solid var(--ink);padding-top:8px}
+</style>
+<section class="view" id="v-importa">
+  <div class="dayhead"><h2>Importa da Excel, testo o PDF</h2></div>
+  <label class="drop" id="drop">
+    <b>Trascina qui un file o sceglilo</b>
+    <span class="mut">.xlsx · .xls · .ods · .csv · .txt · .pdf (anche scansionati, con riconoscimento testo)</span>
+    <input type="file" id="file" accept=".xlsx,.xls,.ods,.csv,.txt,.pdf,text/plain,application/pdf">
+  </label>
+  <details style="margin-top:12px"><summary>Oppure incolla del testo</summary>
+    <textarea id="paste" rows="6" placeholder="data;ora;laboratorio;docente;classe&#10;15/12/2026;2;Informatica 1;Rossi;3A"></textarea>
+    <button id="pastego" style="margin-top:8px">Analizza testo</button>
+  </details>
+  <p id="istat" class="mut" role="status"></p>
+  <div id="ibox" hidden>
+    <div class="row" style="margin:10px 0">
+      <label style="flex:1 1 200px">Il file contiene<select id="itype"><option value="bookings">Prenotazioni</option><option value="labs">Elenco laboratori</option><option value="staff">Presenze del personale</option></select></label>
+      <label class="sopt" style="flex:1 1 170px">Mese del primo giorno<input type="month" id="imonth"></label>
+      <label class="sopt" style="flex:1 1 220px;flex-direction:row;display:flex;gap:8px;align-items:center"><input type="checkbox" id="iclosed" checked style="width:auto;min-height:0"> Giorni senza presenti = scuola chiusa</label>
+    </div>
+    <p class="mut">Controlla l'anteprima: puoi correggere ogni cella toccandola prima di importare.</p>
+    <div class="scroll"><table id="prev"></table></div>
+    <p id="iread" class="mut"></p>
+    <div class="row"><button class="pri" id="igo">Importa</button><button id="icancel">Annulla</button></div>
+  </div>
+  <div class="steps">
+    <div><b>Prenotazioni</b><p class="mut">Colonne con intestazione: data, ora, laboratorio, docente, classe, note. L'ora può essere 2 oppure "2ª ora".</p></div>
+    <div><b>Elenco laboratori</b><p class="mut">Un laboratorio per riga, nella prima colonna o in un file di testo.</p></div>
+    <div><b>Presenze del personale</b><p class="mut">Griglia con i numeri dei giorni in intestazione e P, F, A per persona, come il piano ferie natalizio. Indica il mese del primo giorno.</p></div>
+  </div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px}
+.two h3{font-size:22px;margin-bottom:10px}
+ul.labs{list-style:none;padding:0;margin:0 0 10px}ul.labs li{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--con)}
+ul.labs li input{flex:1}ul.labs li button{flex:none}
+</style>
+<section class="view" id="v-dati">
+  <div class="dayhead"><h2>Laboratori e dati</h2></div>
+  <div class="two">
+    <div><h3>Laboratori</h3><ul class="labs" id="labs"></ul><div class="row"><input id="newlab" placeholder="Nuovo laboratorio" style="flex:1"><button id="addlab">Aggiungi</button></div></div>
+    <div><h3>Fasce orarie</h3><textarea id="slots" rows="8"></textarea><p class="mut">Una per riga. Cambiarle non sposta le prenotazioni già fatte.</p><button id="saveslots">Salva fasce</button></div>
+    <div><h3>Personale importato</h3><div id="staffsum" class="mut"></div></div>
+    <div><h3>Giorni di chiusura</h3><div class="row"><input type="date" id="newclosed" style="flex:1"><button id="addclosed">Aggiungi</button></div><p id="closedl" class="mut"></p></div>
+    <div><h3>Backup</h3><p class="mut">I dati restano su questo dispositivo. Salva un backup per spostarli su un altro telefono o PC.</p>
+      <div class="row"><button id="bkdown" class="pri">Scarica backup</button><button id="bkcopy">Copia backup</button><label style="flex:1 1 200px">Ripristina da file<input type="file" id="bkfile" accept=".json,application/json"></label></div>
+      <p style="margin-top:18px"><button id="reset">Cancella tutti i dati</button></p></div>
+  </div>
+</section>
+</main>
+
+<style>
+dialog{border:1px solid var(--ink);padding:0;width:min(520px,94vw);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgb(0 0 0/.45)}dialog form{padding:20px;display:grid;gap:12px}
+dialog h3{font-size:24px}
+#toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;display:none;gap:12px;align-items:center;max-width:92vw;z-index:9}
+#toast.on{display:flex}#toast button{border-color:var(--bg);color:var(--bg);min-height:36px}
+</style>
+<dialog id="dlg"><form method="dialog" id="bform">
+  <h3 id="btitle">Prenota</h3><p class="mut" id="bsub"></p>
+  <label>Docente<input id="bdoc" required autocomplete="name"></label>
+  <label>Classe<input id="bcls" placeholder="es. 3A INF"></label>
+  <label>Note<input id="bnote" placeholder="attività, materiali"></label>
+  <label>Ripeti ogni settimana fino al (facoltativo)<input type="date" id="brep"></label>
+  <div class="row"><button class="pri" id="bsave" value="ok">Prenota</button><button id="bdel" type="button" hidden>Elimina prenotazione</button><button value="x" formnovalidate>Chiudi</button></div>
+</form></dialog>
+<dialog id="cdlg"><form method="dialog"><h3 id="ctext">Confermi?</h3><div class="row"><button class="pri" value="ok">Conferma</button><button value="x">Annulla</button></div></form></dialog>
+<div id="toast" role="status"><span id="tmsg"></span><button id="tundo">Annulla</button></div>
+
+<script src="app.js"></script>
+</body>
+</html>
