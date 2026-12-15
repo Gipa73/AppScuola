@@ -53,17 +53,17 @@ nav ul a{display:block;padding:10px 12px;border-radius:10px;font-weight:800;text
 
 <style>
 .hero{padding:56px 0 64px}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center}
 .hero h1{font-size:clamp(40px,6.4vw,70px);margin-bottom:18px}
 .hero h1 mark{background:linear-gradient(transparent 58%,var(--yel) 58%);color:inherit;padding:0 4px}
 .hero p{font-size:20px;color:var(--soft);max-width:34em}
 .tags{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 30px;padding:0;list-style:none}
 .tags li{padding:6px 14px;border:2px solid var(--line);border-radius:99px;background:var(--card);font-weight:800;font-size:15px}
-.acts{display:flex;gap:18px;flex-wrap:wrap}.btn.alt{background:var(--card);color:var(--ink);border-color:var(--line)}
+.acts{display:flex;gap:16px 18px;flex-wrap:wrap}.btn.alt{background:var(--card);color:var(--ink);border-color:var(--line)}
 .art svg{width:100%;height:auto;display:block}
 .bob{animation:bob 4s ease-in-out infinite}.bob2{animation:bob 4s ease-in-out -2s infinite}
 @keyframes bob{50%{transform:translateY(-10px)}}
-@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.art{max-width:520px;margin:0 auto}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.art{max-width:640px;margin:0 auto}}
 </style>
 <header class="hero" id="top">
   <div class="wrap">
@@ -76,14 +76,16 @@ nav ul a{display:block;padding:10px 12px;border-radius:10px;font-weight:800;text
       <div class="acts">
         <a class="btn" href="#agenda-ata">Scopri Agenda ATA</a>
         <a class="btn alt" href="#cerca-docente">Scopri Cerca Docente</a>
+        <a class="btn alt" href="#laboratori">Scopri Prenotazione Laboratori</a>
+        <a class="btn alt" href="#gymapp">Scopri GymApp</a>
       </div>
     </div>
     <div class="art" aria-hidden="true">
-      <svg viewBox="0 0 520 440">
-        <circle cx="270" cy="220" r="190" fill="#ffd23f"/>
-        <circle cx="440" cy="70" r="26" fill="#ff5a5f"/>
-        <path d="M60 360 q30-40 60 0 t60 0" fill="none" stroke="#2347c8" stroke-width="6" stroke-linecap="round"/>
-        <g class="bob">
+      <svg viewBox="0 0 700 430">
+        <ellipse cx="350" cy="215" rx="330" ry="195" fill="#ffd23f"/>
+        <circle cx="660" cy="40" r="22" fill="#ff5a5f"/>
+        <path d="M20 410 q30-40 60 0 t60 0" fill="none" stroke="#2347c8" stroke-width="6" stroke-linecap="round"/>
+        <g transform="translate(-52 -1) scale(.78)"><g class="bob">
           <rect x="80" y="40" width="190" height="360" rx="30" fill="#16203a"/>
           <rect x="92" y="58" width="166" height="324" rx="20" fill="#fff"/>
           <rect x="92" y="58" width="166" height="54" rx="20" fill="#2347c8"/><rect x="92" y="90" width="166" height="22" fill="#2347c8"/>
@@ -105,7 +107,8 @@ nav ul a{display:block;padding:10px 12px;border-radius:10px;font-weight:800;text
           <text x="114" y="331" font-family="Nunito,sans-serif" font-size="12" font-weight="800" fill="#16203a">Ore a recupero</text>
           <text x="114" y="347" font-family="Nunito,sans-serif" font-size="11" fill="#4a5578">+2 h 15 min</text>
         </g>
-        <g class="bob2">
+        </g>
+        <g transform="translate(-36 60) scale(.78)"><g class="bob2">
           <rect x="290" y="90" width="180" height="330" rx="30" fill="#16203a"/>
           <rect x="302" y="108" width="156" height="294" rx="20" fill="#fff"/>
           <rect x="302" y="108" width="156" height="54" rx="20" fill="#ff5a5f"/><rect x="302" y="140" width="156" height="22" fill="#ff5a5f"/>
@@ -122,8 +125,49 @@ nav ul a{display:block;padding:10px 12px;border-radius:10px;font-weight:800;text
           <rect x="314" y="332" width="132" height="54" rx="14" fill="#f1f4fb"/>
           <text x="326" y="353" font-family="Nunito,sans-serif" font-size="11" fill="#4a5578">Prossima ora</text>
           <text x="326" y="372" font-family="Nunito,sans-serif" font-size="13" font-weight="800" fill="#16203a">4ªA · Lab. 2</text>
-        </g>
-        <path d="M300 40 l8 16 16 8-16 8-8 16-8-16-16-8 16-8z" fill="#fff" stroke="#16203a" stroke-width="2.5" stroke-linejoin="round"/>
+        </g></g>
+        <g transform="translate(370 22) scale(.78)"><g class="bob">
+          <rect x="0" y="0" width="180" height="340" rx="28" fill="#16203a"/>
+          <rect x="12" y="16" width="156" height="308" rx="18" fill="#fff"/>
+          <rect x="12" y="16" width="156" height="52" rx="18" fill="#0b4f8a"/><rect x="12" y="46" width="156" height="22" fill="#0b4f8a"/>
+          <text x="26" y="50" font-family="Fredoka,sans-serif" font-size="18" font-weight="700" fill="#fff">Laboratori</text>
+          <g font-family="Nunito,sans-serif" font-size="10" font-weight="800" fill="#4a5578">
+            <text x="56" y="88">Lab 1</text><text x="92" y="88">Lab 2</text><text x="128" y="88">Lab 3</text>
+            <text x="24" y="108">1ª</text><text x="24" y="134">2ª</text><text x="24" y="160">3ª</text><text x="24" y="186">4ª</text><text x="24" y="212">5ª</text>
+          </g>
+          <g>
+            <rect x="52" y="95" width="32" height="20" rx="5" fill="#cfe0f3"/><rect x="88" y="95" width="32" height="20" rx="5" fill="#eef2f8"/><rect x="124" y="95" width="32" height="20" rx="5" fill="#ff5a5f"/>
+            <rect x="52" y="121" width="32" height="20" rx="5" fill="#ff5a5f"/><rect x="88" y="121" width="32" height="20" rx="5" fill="#cfe0f3"/><rect x="124" y="121" width="32" height="20" rx="5" fill="#eef2f8"/>
+            <rect x="52" y="147" width="32" height="20" rx="5" fill="#eef2f8"/><rect x="88" y="147" width="32" height="20" rx="5" fill="#eef2f8"/><rect x="124" y="147" width="32" height="20" rx="5" fill="#cfe0f3"/>
+            <rect x="52" y="173" width="32" height="20" rx="5" fill="#cfe0f3"/><rect x="88" y="173" width="32" height="20" rx="5" fill="#ff5a5f"/><rect x="124" y="173" width="32" height="20" rx="5" fill="#eef2f8"/>
+            <rect x="52" y="199" width="32" height="20" rx="5" fill="#eef2f8"/><rect x="88" y="199" width="32" height="20" rx="5" fill="#cfe0f3"/><rect x="124" y="199" width="32" height="20" rx="5" fill="#eef2f8"/>
+          </g>
+          <rect x="88" y="147" width="32" height="20" rx="5" fill="none" stroke="#16203a" stroke-width="2.5"/>
+          <g font-family="Nunito,sans-serif" font-size="9" font-weight="700" fill="#4a5578">
+            <circle cx="28" cy="236" r="4" fill="#eef2f8" stroke="#4a5578"/><text x="35" y="239">Libero</text>
+            <circle cx="72" cy="236" r="4" fill="#cfe0f3"/><text x="79" y="239">Fissa</text>
+            <circle cx="112" cy="236" r="4" fill="#ff5a5f"/><text x="119" y="239">Prenotato</text>
+          </g>
+          <rect x="22" y="252" width="136" height="58" rx="12" fill="#fff6d6" stroke="#ffd23f" stroke-width="2"/>
+          <text x="32" y="272" font-family="Nunito,sans-serif" font-size="11" fill="#4a5578">Lab 2 · 3ª ora</text>
+          <text x="32" y="292" font-family="Fredoka,sans-serif" font-size="15" font-weight="700" fill="#0b4f8a">Prenota per 3ªA</text>
+        </g></g>
+        <g transform="translate(550 120) scale(.78)"><g class="bob2">
+          <rect x="0" y="0" width="180" height="340" rx="28" fill="#16203a"/>
+          <rect x="12" y="16" width="156" height="308" rx="18" fill="#0d0d0d"/>
+          <text x="26" y="50" font-family="Fredoka,sans-serif" font-size="19" font-weight="700" fill="#ffd23f">GymApp</text>
+          <text x="26" y="72" font-family="Nunito,sans-serif" font-size="11" fill="#b7c2e3">Giorno 2 · Settimana 1</text>
+          <rect x="22" y="84" width="136" height="54" rx="12" fill="#1f1f1f"/>
+          <text x="32" y="106" font-family="Nunito,sans-serif" font-size="12" font-weight="800" fill="#fff">Panca piana</text>
+          <text x="32" y="124" font-family="Nunito,sans-serif" font-size="11" fill="#b7c2e3">Serie 2 di 4 · 10 rip.</text>
+          <circle cx="90" cy="200" r="44" fill="none" stroke="#2a2a2a" stroke-width="9"/>
+          <circle cx="90" cy="200" r="44" fill="none" stroke="#ffd23f" stroke-width="9" stroke-linecap="round" stroke-dasharray="190 277" transform="rotate(-90 90 200)"/>
+          <text x="90" y="198" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="24" font-weight="700" fill="#fff">1:05</text>
+          <text x="90" y="215" text-anchor="middle" font-family="Nunito,sans-serif" font-size="10" fill="#b7c2e3">recupero</text>
+          <rect x="22" y="262" width="62" height="34" rx="17" fill="#ffd23f"/><text x="53" y="284" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="14" font-weight="700" fill="#16203a">+15s</text>
+          <rect x="96" y="262" width="62" height="34" rx="17" fill="none" stroke="#fff" stroke-width="2"/><text x="127" y="284" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="14" font-weight="700" fill="#fff">Salta</text>
+        </g></g>
+        <path d="M335 30 l8 16 16 8-16 8-8 16-8-16-16-8 16-8z" fill="#fff" stroke="#16203a" stroke-width="2.5" stroke-linejoin="round"/>
       </svg>
     </div>
   </div>
