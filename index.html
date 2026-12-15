@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agenda ATA e Cerca Docente</title>
-<meta name="claude:search" content="Pagina di presentazione per due app web gratuite per la scuola, Agenda ATA e Cerca Docente, installabili come PWA. Spiega cosa fanno, come installarle su Android, iPhone e computer, con tre brevi video promozionali da guardare con un clic, pulsanti per aprirle e codici QR da inquadrare, un riquadro per offrire un caffè o una pizza all'autore e la nota di copyright. Stile allegro da quaderno a quadretti, giallo e blu.">
-<meta name="description" content="Agenda ATA e Cerca Docente: due app gratuite per la scuola, da installare sul telefono in un tocco.">
+<meta name="claude:search" content="Pagina di presentazione per quattro app web gratuite, Agenda ATA, Cerca Docente, Prenotazione Laboratori e GymApp, installabili sul telefono. Spiega cosa fanno, come installarle su Android, iPhone e computer, con tre brevi video promozionali da guardare con un clic, pulsanti per aprirle e codici QR da inquadrare, un riquadro per offrire un caffè o una pizza all'autore e la nota di copyright. Stile allegro da quaderno a quadretti, giallo e blu.">
+<meta name="description" content="Agenda ATA, Cerca Docente, Prenotazione Laboratori e GymApp: app gratuite da installare sul telefono in un tocco.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -31,7 +31,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px
 .logo{font:700 22px Fredoka,sans-serif;text-decoration:none;display:flex;align-items:center;gap:8px}
 nav ul{display:flex;gap:6px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
 nav ul a{display:block;padding:10px 12px;border-radius:10px;font-weight:800;text-decoration:none}nav ul a:hover{background:#fff6}
-@media(max-width:640px){nav ul{display:none}}
+@media(max-width:1100px){nav ul{display:none}}
 </style>
 <nav>
   <div class="wrap">
@@ -43,6 +43,8 @@ nav ul a{display:block;padding:10px 12px;border-radius:10px;font-weight:800;text
       <li><a href="#video">Video</a></li>
       <li><a href="#agenda-ata">Agenda ATA</a></li>
       <li><a href="#cerca-docente">Cerca Docente</a></li>
+      <li><a href="#laboratori">Laboratori</a></li>
+      <li><a href="#gymapp">GymApp</a></li>
       <li><a href="#installa">Come si installa</a></li>
       <li><a href="#domande">Domande</a></li>
     </ul>
@@ -66,8 +68,8 @@ nav ul a{display:block;padding:10px 12px;border-radius:10px;font-weight:800;text
 <header class="hero" id="top">
   <div class="wrap">
     <div>
-      <h1>Due app gratis per chi la scuola la <mark>manda avanti</mark></h1>
-      <p>Agenda ATA ti tiene in ordine turni, ferie e scadenze. Cerca Docente legge l'orario della scuola e ti dice dove trovare un collega prima che suoni la campanella. Niente store, niente registrazione: apri, installi, usi.</p>
+      <h1>App gratis per chi la scuola la <mark>manda avanti</mark></h1>
+      <p>Agenda ATA ti tiene in ordine turni, ferie e scadenze. Cerca Docente legge l'orario e ti dice dove trovare un collega. Prenotazione Laboratori mette fine ai fogli volanti in laboratorio. E dopo la campanella c'è GymApp per allenarti. Niente store, niente registrazione: apri, installi, usi.</p>
       <ul class="tags">
         <li>100% gratuite</li><li>Senza pubblicità</li><li>Funzionano anche offline</li><li>Android, iPhone e PC</li>
       </ul>
@@ -177,7 +179,8 @@ dialog#player .x:focus-visible{outline:3px solid var(--yel)}
 
 <style>
 .app{padding:72px 0;border-top:3px solid var(--deep)}
-.app.a1{background:var(--blue);color:#fff}.app.a2{background:var(--cor);color:#fff}
+.app.a1{background:var(--blue);color:#fff}.app.a2{background:var(--cor);color:#fff}.app.a3{background:#0b4f8a;color:#fff}.app.a4{background:#0d0d0d;color:#fff}
+.app.a4 .kick{background:var(--yel)}
 .app .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:44px;align-items:start}
 .app .kick{display:inline-block;background:#fff;color:var(--deep);border:3px solid var(--deep);border-radius:12px;padding:2px 12px;font:700 16px Fredoka,sans-serif;transform:rotate(-2deg);margin-bottom:14px}
 .app .lead{font-size:20px;max-width:32em}
@@ -241,6 +244,56 @@ dialog#player .x:focus-visible{outline:3px solid var(--yel)}
   </div>
 </section>
 
+<section class="app a3" id="laboratori">
+  <div class="wrap">
+    <div>
+      <span class="kick">App n. 3</span>
+      <h2>Prenotazione Laboratori</h2>
+      <p class="lead">Per l'assistente tecnico che gestisce i laboratori: il registro delle prenotazioni sempre in tasca, al posto del quaderno e dei fogli appesi alla porta.</p>
+      <ul class="feats">
+        <li><b>Griglia oraria</b>Libero, lezione fissa o prenotato a colpo d'occhio: tocchi una cella libera e prenoti.</li>
+        <li><b>Prenotazioni ricorrenti</b>Solo per un giorno, ogni settimana fino a una data, o lezione fissa per tutto l'anno.</li>
+        <li><b>Importa i registri</b>Carichi i registri mensili in Excel o elenchi da Excel, CSV, testo e PDF.</li>
+        <li><b>Settimana e agenda</b>La vista settimanale di ogni laboratorio e un'agenda in cui cercare.</li>
+        <li><b>Registro da stampare</b>Il registro mensile pronto da stampare, con lo spazio per la firma.</li>
+        <li><b>Excel e backup</b>Esporti tutto in Excel e fai il backup: i dati restano sul tuo dispositivo.</li>
+      </ul>
+    </div>
+    <div class="get">
+      <h3>Prendila ora</h3>
+      <p>Inquadra il codice col telefono oppure tocca il pulsante.</p>
+      <div class="qr" id="qr-lab"></div>
+      <a class="btn" id="go-lab" href="#">Apri e installa Prenotazione Laboratori</a>
+      <span class="url" id="url-lab"></span>
+    </div>
+  </div>
+</section>
+
+<section class="app a4" id="gymapp">
+  <div class="wrap">
+    <div>
+      <span class="kick">Bonus: dopo la campanella</span>
+      <h2>GymApp</h2>
+      <p class="lead">Finito il turno, si va in palestra. GymApp ti fa seguire la tua scheda di allenamento esercizio per esercizio, e se la scheda non ce l'hai te la prepara lei.</p>
+      <ul class="feats">
+        <li><b>Carica la tua scheda</b>Da un file .txt o .pdf, oppure incolli direttamente il testo.</li>
+        <li><b>Non hai una scheda?</b>Te la crea su 4 settimane in base a giorni, obiettivo, corporatura, età e peso.</li>
+        <li><b>Il workout del giorno</b>Serie e recuperi guidati, con il timer (+15 secondi o Salta).</li>
+        <li><b>Esercizi con video</b>Aggiungi foto, video o link YouTube per ricordare come si fa.</li>
+        <li><b>Riprendi da dove eri</b>Un tocco e riapri l'ultima scheda che stavi seguendo.</li>
+        <li><b>Per tutti</b>Colleghi, amici, familiari: va bene per chiunque si alleni.</li>
+      </ul>
+    </div>
+    <div class="get">
+      <h3>Prendila ora</h3>
+      <p>Inquadra il codice col telefono oppure tocca il pulsante.</p>
+      <div class="qr" id="qr-gym"></div>
+      <a class="btn" id="go-gym" href="#">Apri e installa GymApp</a>
+      <span class="url" id="url-gym"></span>
+    </div>
+  </div>
+</section>
+
 <style>
 .how{padding:80px 0;border-top:3px solid var(--deep)}
 .how .intro{font-size:19px;color:var(--soft);max-width:40em;margin:0 0 34px}
@@ -286,9 +339,9 @@ summary:focus-visible{outline:3px solid var(--cor);outline-offset:3px;border-rad
       <h2>Domande che ci si fa in sala insegnanti</h2>
     </div>
     <div>
-      <details open><summary>Sono davvero gratis?</summary><p>Sì, tutte e due, per sempre. Niente abbonamenti, niente acquisti nell'app, niente pubblicità.</p></details>
+      <details open><summary>Sono davvero gratis?</summary><p>Sì, tutte, per sempre. Niente abbonamenti, niente acquisti nell'app, niente pubblicità.</p></details>
       <details><summary>Devo registrarmi?</summary><p>No. Apri il link, installi e inizi a usarle.</p></details>
-      <details><summary>Dove finiscono i miei dati?</summary><p>Quello che inserisci resta salvato sul tuo dispositivo. Se cancelli i dati del browser o disinstalli l'app, si cancellano anche quelli.</p></details>
+      <details><summary>Dove finiscono i miei dati?</summary><p>Non passano da nessun server: Cerca Docente legge il PDF dell'orario solo nel tuo browser e Prenotazione Laboratori salva il registro sul tuo dispositivo. Se cancelli i dati del browser o disinstalli l'app, si cancellano anche quelli, quindi fai ogni tanto un backup dove l'app lo prevede.</p></details>
       <details><summary>Funzionano senza internet?</summary><p>Sì: dopo la prima apertura si possono usare anche offline, comode nei corridoi dove il Wi‑Fi non arriva.</p></details>
       <details><summary>Come le aggiorno?</summary><p>Non devi fare niente: la versione nuova arriva da sola la prossima volta che apri l'app con la connessione attiva.</p></details>
       <details><summary>Posso passarle ai colleghi?</summary><p>Certo, anzi: manda il link di questa pagina o fagli inquadrare il codice QR.</p></details>
@@ -352,7 +405,7 @@ footer p{margin:0}
       <button class="btn" id="share" type="button">Copia il link di questa pagina</button>
       <p id="msg" aria-live="polite"></p>
     </div>
-    <p class="copy">© <span id="anno">2026</span> Papa Gianpaolo. Tutti i diritti riservati. Agenda ATA e Cerca Docente sono gratuite: è vietato rivenderle o ridistribuirle a pagamento.</p>
+    <p class="copy">© <span id="anno">2026</span> Papa Gianpaolo. Tutti i diritti riservati. Agenda ATA, Cerca Docente, Prenotazione Laboratori e GymApp sono gratuite: è vietato rivenderle o ridistribuirle a pagamento.</p>
   </div>
 </footer>
 
@@ -362,7 +415,9 @@ footer p{margin:0}
   // ===== MODIFICA QUI: incolla gli indirizzi delle tue due app =====
   const APPS = {
     agenda: "https://gipa73.github.io/agenda-ata-web/web/",
-    cerca:  "https://gipa73.github.io/Cerca-Docente/"
+    cerca:  "https://gipa73.github.io/Cerca-Docente/",
+    lab:    "https://gipa73.github.io/Prenotazione-Laboratori/",
+    gym:    "https://gipa73.github.io/gym-app/"
   };
   // Link per le offerte (es. PayPal.me, Buy Me a Coffee, Ko-fi, Satispay)
   const DONA = {
